@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Visit — Villa Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --moss:#3B4A3A; --fern:#5C7A52; --sage:#8FA882; --mist:#C8D8BF;
+    --cream:#F5F0E8; --parchment:#EDE6D6; --earth:#7A6248; --bark:#4A3728;
+    --stone:#9A9486; --ink:#1E2218; --leaf-glow:rgba(92,122,82,.15);
+  }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Jost',sans-serif;
+    background:var(--cream);
+    min-height:100vh;
+    color:var(--ink);
+    position:relative;
+    overflow-x:hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%235C7A52' fill-opacity='0.045'%3E%3Cpath d='M40 0 Q45 20 40 40 Q35 20 40 0Z'/%3E%3Cpath d='M0 40 Q20 35 40 40 Q20 45 0 40Z'/%3E%3Cpath d='M80 40 Q60 45 40 40 Q60 35 80 40Z'/%3E%3Cpath d='M40 80 Q35 60 40 40 Q45 60 40 80Z'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:0;
+  }
+  .hero {
+    position:relative;
+    background:linear-gradient(160deg, var(--moss) 0%, #2A3829 50%, var(--bark) 100%);
+    padding:clamp(2.5rem,6vw,5rem) clamp(1.5rem,5vw,4rem) clamp(2rem,5vw,3.5rem);
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='100' cy='180' rx='60' ry='80' fill='%238FA882' fill-opacity='0.07'/%3E%3Cellipse cx='30' cy='160' rx='35' ry='55' fill='%238FA882' fill-opacity='0.05'/%3E%3Cellipse cx='170' cy='150' rx='40' ry='65' fill='%238FA882' fill-opacity='0.06'/%3E%3C/svg%3E");
+    background-size:300px;
+    background-position:center bottom;
+    background-repeat:repeat-x;
+  }
+  .hero-eyebrow {
+    font-size:clamp(9px,1.5vw,11px);
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--mist);
+    opacity:.8;
+    margin-bottom:.75rem;
+    position:relative;
+  }
+  .hero h1 {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2rem,5vw,3.6rem);
+    font-weight:300;
+    color:#fff;
+    line-height:1.15;
+    letter-spacing:.01em;
+    margin-bottom:.6rem;
+    position:relative;
+  }
+  .hero h1 em { font-style:italic; color:var(--mist); }
+  .hero-sub {
+    font-size:clamp(12px,1.8vw,14px);
+    color:var(--sage);
+    font-weight:300;
+    letter-spacing:.04em;
+    position:relative;
+  }
+  .leaf-divider {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:1.25rem auto 0;
+    opacity:.45;
+    position:relative;
+  }
+  .leaf-divider::before,.leaf-divider::after {
+    content:'';
+    width:60px;
+    height:1px;
+    background:var(--mist);
+  }
+  .card {
+    position:relative;
+    z-index:1;
+    max-width:860px;
+    margin:clamp(-1.5rem,-3vw,-2rem) auto 3rem;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 8px 60px rgba(30,34,24,.10),0 2px 12px rgba(30,34,24,.06);
+    overflow:hidden;
+  }
+  .card-body {
+    padding:clamp(1.5rem,4vw,2.75rem) clamp(1.25rem,4vw,2.75rem) clamp(2rem,4vw,3rem);
+  }
+  .section-head {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:1.1rem;
+    margin-top:2rem;
+  }
+  .section-head:first-child { margin-top:0; }
+  .section-pip { width:8px; height:8px; border-radius:50%; background:var(--fern); flex-shrink:0; }
+  .section-title { font-size:10px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--fern); }
+  .section-line { flex:1; height:1px; background:var(--mist); }
+  
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .stack { display:flex; flex-direction:column; gap:14px; }
+  .field { display:flex; flex-direction:column; gap:5px; }
+  
+  .field-label { font-size:11.5px; font-weight:600; color:#444035; letter-spacing:.05em; text-transform:uppercase; }
+  .field-label .req { color:#B05030; }
+  
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea {
+    width:100%;
+    padding:12px 14px;
+    font-family:'Jost',sans-serif;
+    font-size:14px;
+    font-weight:400;
+    color:var(--ink) !important;
+    background:var(--cream);
+    border:1.5px solid #BCB39E;
+    border-radius:10px;
+    outline:none;
+    transition:border-color .2s,box-shadow .2s,background .2s;
+    appearance:none;
+    -webkit-appearance:none;
+  }
+  input:focus,select:focus,textarea:focus {
+    border-color:var(--fern);
+    background:#fff;
+    box-shadow:0 0 0 3.5px var(--leaf-glow);
+  }
+  
+  /* FIXED: High Visibility Date style override for iOS/Android read-only fields */
+  input[readonly] { 
+    background:var(--parchment) !important; 
+    color:var(--ink) !important; 
+    opacity: 1 !important;
+    -webkit-text-fill-color: var(--ink) !important;
+    font-weight: 500; 
+    cursor: default; 
+  }
+  
+  select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238FA882' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+    padding-right:34px;
+    cursor:pointer;
+  }
+  textarea { resize:vertical; min-height:100px; line-height:1.65; }
+  ::placeholder { color:#B8B09C; }
+  
+  /* FIXED: Time Picker block constraints rewritten for full tablet stretch layout */
+  .time-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .time-picker {
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap:4px;
+    padding:4px 10px;
+    background:var(--cream);
+    border:1.5px solid #BCB39E;
+    border-radius:10px;
+    width: 100%;
+    min-height: 47px;
+    transition:border-color .2s,box-shadow .2s,background .2s;
+  }
+  .time-picker:focus-within { border-color:var(--fern); background:#fff; box-shadow:0 0 0 3.5px var(--leaf-glow); }
+  
+  .t-sel {
+    flex: 1;
+    text-align: center;
+    border:none !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    padding:6px 2px !important;
+    font-family:'Jost',sans-serif;
+    font-size:15px !important;
+    font-weight:500;
+    color:var(--ink) !important;
+    cursor:pointer;
+    outline:none;
+    appearance:none;
+    -webkit-appearance:none;
+    width: 100% !important;
+  }
+  .t-sel.ampm { 
+    color:var(--fern) !important; 
+    font-weight:600 !important; 
+    font-size:13px !important;
+    text-align: right;
+    background-image: none !important;
+    padding-right: 0 !important;
+  }
+  .t-colon { font-size:16px; font-weight:600; color:var(--stone); padding:0 2px; line-height:1; }
+  
+  /* PILL INTERACTION GROUP WITH INVISIBLE TOUCH-TARGETS FOR ALL MOBILE OS */
+  .pill-group { display:flex; flex-wrap:wrap; gap:8px; margin-top:2px; }
+  .pill-group label {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:10px 16px;
+    border: 1.5px solid #756E5F;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:13.5px;
+    font-weight:500;
+    transition:all .15s ease-in-out;
+    user-select:none;
+    background:var(--cream);
+    position: relative;
+    min-height: 40px;
+  }
+  .pill-group input[type=radio], .pill-group input[type=checkbox] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+  }
+  .pill-group label span { color: #332E25; transition: color .15s; pointer-events: none; }
+  
+  .pill-group input:checked + span { color:#fff !important; font-weight:600; }
+  .pill-group label:has(input:checked) { background:var(--fern); border-color:var(--fern); }
+  .pill-group label:hover:not(:has(input:checked)) { border-color:var(--sage); background:#F0F5EE; }
+  
+  /* Status pill tags overrides */
+  .p-hot span { color:#C0441C !important; }
+  .p-warm span { color:#9E6010 !important; }
+  .p-cold span { color:#1A6AAD !important; }
+  .p-new span { color:#5B35C0 !important; }
+  .p-hot { border-color:#C0441C !important; }
+  .p-warm { border-color:#9E6010 !important; }
+  .p-cold { border-color:#1A6AAD !important; }
+  .p-new { border-color:#5B35C0 !important; }
+
+  .p-hot:has(input:checked)  { background:#C0441C !important; border-color:#C0441C !important; }
+  .p-warm:has(input:checked) { background:#9E6010 !important; border-color:#9E6010 !important; color:#fff !important; }
+  .p-cold:has(input:checked) { background:#1A6AAD !important; border-color:#1A6AAD !important; color:#fff !important; }
+  .p-new:has(input:checked)  { background:#5B35C0 !important; border-color:#5B35C0 !important; color:#fff !important; }
+  
+  .phone-row { display:flex; gap:6px; }
+  .phone-row select { width:96px; flex-shrink:0; border-color:#BCB39E; }
+  .phone-row input  { flex:1; }
+  
+  /* SMOOTH TABS ANIMATED DROP CLOSURES FOR OTHER OPTIONS */
+  .other-wrap { display:none; margin-top:10px; animation: slideDown 0.2s ease-out; }
+  .other-wrap.visible { display:block; }
+  
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .submit-btn {
+    width:100%;
+    padding:16px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:18px;
+    font-weight:500;
+    letter-spacing:.08em;
+    color:#fff;
+    background:linear-gradient(135deg, var(--fern) 0%, var(--moss) 100%);
+    border:none;
+    border-radius:11px;
+    cursor:pointer;
+    transition:opacity .2s,transform .1s,box-shadow .2s;
+    box-shadow:0 4px 20px rgba(59,74,58,.25);
+    margin-top:2.5rem;
+    min-height: 50px;
+  }
+  .submit-btn:hover { opacity:.88; box-shadow:0 6px 28px rgba(59,74,58,.32); }
+  .submit-btn:active { transform:scale(.99); }
+  .submit-btn:disabled { opacity:.5; cursor:not-allowed; }
+  .toast {
+    display:none;
+    margin-top:1rem;
+    padding:13px 16px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:500;
+    border:1px solid;
+  }
+  .toast.success { background:#EBF5E8; color:#2A5C1E; border-color:#9FCE90; }
+  .toast.error   { background:#FAECE7; color:#993C1D; border-color:#F0997B; }
+  .card-footer { background:linear-gradient(90deg,var(--moss),var(--fern)); height:5px; }
+  .page-footer { text-align:center; padding:1rem 1rem 2.5rem; font-size:11px; color:var(--stone); letter-spacing:.05em; position:relative; z-index:1; }
+  
+  @media (max-width:700px) {
+    .g2, .time-grid { grid-template-columns:1fr; gap:12px; }
+  }
+  @media (max-width:480px) {
+    .hero { padding:2.5rem 1.25rem 2.25rem; }
+    .card-body { padding:1.5rem 1.25rem 2rem; }
+    .pill-group label { width: 100%; text-align: center; }
+  }
+
+  /* Thank-you overlay */
+  #thankyou-overlay {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    background:linear-gradient(160deg, var(--moss) 0%, #2A3829 50%, var(--bark) 100%);
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+    animation:fadeInOverlay .4s ease;
+  }
+  #thankyou-overlay.show { display:flex; }
+  @keyframes fadeInOverlay {
+    from { opacity:0; transform:scale(.97); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .ty-icon {
+    width:72px; height:72px;
+    background:rgba(255,255,255,.12);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:34px;
+    margin:0 auto 1.5rem;
+    border:2px solid rgba(255,255,255,.2);
+  }
+  .ty-title {
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(2rem,6vw,3.2rem);
+    font-weight:300;
+    color:#fff;
+    line-height:1.15;
+    margin-bottom:.6rem;
+  }
+  .ty-title em { font-style:italic; color:var(--mist); }
+  .ty-sub {
+    font-size:14px;
+    color:var(--sage);
+    font-weight:300;
+    letter-spacing:.04em;
+    margin-bottom:2.5rem;
+  }
+  .ty-bar-wrap {
+    width:200px;
+    height:3px;
+    background:rgba(255,255,255,.15);
+    border-radius:4px;
+    overflow:hidden;
+    margin:0 auto;
+  }
+  .ty-bar {
+    height:100%;
+    width:0%;
+    background:var(--mist);
+    border-radius:4px;
+    transition:width linear;
+  }
+  .ty-hint {
+    font-size:11px;
+    color:var(--sage);
+    letter-spacing:.06em;
+    margin-top:.75rem;
+    opacity:.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Luxury Villa Estate</div>
+  <h1>Site Visit<br><em>Log &amp; Record</em></h1>
+  <p class="hero-sub">Capture every client journey from arrival to departure</p>
+  <div class="leaf-divider"><span>🌿</span></div>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <form id="cvf" autocomplete="off">
+
+      <div class="section-head">
+        <div class="section-pip"></div>
+        <span class="section-title">Visit Info</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div style="display:inline-flex;align-items:center;gap:7px;background:var(--parchment);border:1.5px solid var(--mist);border-radius:8px;padding:6px 13px;">
+          <span style="font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--stone);">MahaRERA Reg. No.</span>
+          <span style="width:1px;height:13px;background:#C4BAA6;display:inline-block;"></span>
+          <span style="font-size:12px;font-weight:600;color:var(--moss);letter-spacing:.05em;">PR1260002600089</span>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-bottom:14px;">
+        <div class="field">
+          <label class="field-label">Date <span class="req">*</span></label>
+          <input type="date" name="date" id="date_field" readonly>
+        </div>
+        <div class="field">
+          <label class="field-label">Assigned Executive <span class="req">*</span></label>
+          <select name="assigned_executive" required>
+            <option value="" disabled selected>Select executive</option>
+            <option>Rachi More</option>
+            <option>Durvesh Sathe</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="time-grid" style="margin-bottom:14px;">
+        <div class="field">
+          <label class="field-label">Time In</label>
+          <div class="time-picker">
+            <select class="t-sel" id="ti_h" onchange="updateTime('in')"></select>
+            <span class="t-colon">:</span>
+            <select class="t-sel" id="ti_m" onchange="updateTime('in')"></select>
+            <select class="t-sel ampm" id="ti_ap" onchange="updateTime('in')">
+              <option>AM</option><option>PM</option>
+            </select>
+          </div>
+          <input type="hidden" name="time_in" id="time_in_val">
+        </div>
+        <div class="field">
+          <label class="field-label">Time Out</label>
+          <div class="time-picker">
+            <select class="t-sel" id="to_h" onchange="updateTime('out')"></select>
+            <span class="t-colon">:</span>
+            <select class="t-sel" id="to_m" onchange="updateTime('out')"></select>
+            <select class="t-sel ampm" id="to_ap" onchange="updateTime('out')">
+              <option>AM</option><option>PM</option>
+            </select>
+          </div>
+          <input type="hidden" name="time_out" id="time_out_val">
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-pip"></div>
+        <span class="section-title">Client Info</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="stack" style="margin-bottom:14px;">
+        <div class="field">
+          <label class="field-label">Client Name <span class="req">*</span></label>
+          <input type="text" name="client_name" placeholder="Full name" required>
+        </div>
+        <div class="g2">
+          <div class="field">
+            <label class="field-label">Primary Contact <span class="req">*</span></label>
+            <div class="phone-row">
+              <select name="client_contact_code" id="primary_code">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+86">🇨🇳 +86</option>
+              </select>
+              <input type="tel" name="client_contact" id="primary_num" placeholder="XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Alternative Contact</label>
+            <div class="phone-row">
+              <select name="client_alt_code" id="alt_code">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+86">🇨🇳 +86</option>
+              </select>
+              <input type="tel" name="client_alt_contact" id="alt_num" placeholder="XXXXX XXXXX">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-pip"></div>
+        <span class="section-title">Source &amp; Requirement</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="stack" style="margin-bottom:14px;">
+        <div class="field">
+          <label class="field-label">Source <span class="req">*</span></label>
+          <div class="pill-group">
+            <label><input type="radio" name="source" value="Walk-in" onchange="toggleOther('source');toggleMahaRERA()"><span>Walk-in</span></label>
+            <label><input type="radio" name="source" value="Broker" onchange="toggleOther('source');toggleMahaRERA()"><span>Broker</span></label>
+            <label><input type="radio" name="source" value="Digital Marketing" onchange="toggleOther('source');toggleMahaRERA()"><span>Digital Marketing</span></label>
+            <label><input type="radio" name="source" value="Reference" onchange="toggleOther('source');toggleMahaRERA()"><span>Reference</span></label>
+            <label><input type="radio" name="source" value="Hoarding" onchange="toggleOther('source');toggleMahaRERA()"><span>Hoarding</span></label>
+            <label><input type="radio" name="source" value="Website" onchange="toggleOther('source');toggleMahaRERA()"><span>Website</span></label>
+            <label><input type="radio" name="source" value="Other" onchange="toggleOther('source');toggleMahaRERA()"><span>Other…</span></label>
+          </div>
+          <div class="other-wrap" id="source_other_wrap">
+            <input type="text" name="source_other" placeholder="Specify source">
+          </div>
+        </div>
+        <div class="other-wrap" id="maharera_wrap">
+          <div class="field">
+            <label class="field-label">MahaRERA No.</label>
+            <input type="text" name="maharera_no" placeholder="e.g. P52100012345" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Requirement <span class="req">*</span></label>
+          <div class="pill-group">
+            <label><input type="radio" name="requirement" value="4.5 BHK" onchange="toggleOther('requirement')"><span>4.5 BHK</span></label>
+            <label><input type="radio" name="requirement" value="8 BHK" onchange="toggleOther('requirement')"><span>8 BHK</span></label>
+            <label><input type="radio" name="requirement" value="Other" onchange="toggleOther('requirement')"><span>Other…</span></label>
+          </div>
+          <div class="other-wrap" id="requirement_other_wrap">
+            <input type="text" name="requirement_other" placeholder="e.g. 3 BHK, Villa, Plot…">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Budget</label>
+          <input type="text" name="budget" placeholder="e.g. ₹1.5 Cr – ₹2 Cr">
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-pip"></div>
+        <span class="section-title">Visit Details</span>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="g2" style="margin-bottom:14px;">
+        <div class="field">
+          <label class="field-label">Visit Status</label>
+          <div class="pill-group">
+            <label><input type="radio" name="visit_status" value="Visit Done"><span>Visit Done</span></label>
+            <label><input type="radio" name="visit_status" value="Re-visit"><span>Re-visit</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Lead Status</label>
+          <div class="pill-group">
+            <label class="p-new"><input type="radio" name="lead_status" value="New"><span>New</span></label>
+            <label class="p-hot"><input type="radio" name="lead_status" value="Hot"><span>Hot</span></label>
+            <label class="p-warm"><input type="radio" name="lead_status" value="Warm"><span>Warm</span></label>
+            <label class="p-cold"><input type="radio" name="lead_status" value="Cold"><span>Cold</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Feedback / Remarks</label>
+        <textarea name="feedback" placeholder="Client feedback, interest level, property shown, follow-up notes…"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit_btn">Record Site Visit</button>
+      <div class="toast" id="toast"></div>
+
+    </form>
+  </div>
+  <div class="card-footer"></div>
+</div>
+
+<div class="page-footer">🌿 Villa Estate &nbsp;·&nbsp; Site Visit Tracker</div>
+
+
+
+<!-- Thank-you overlay -->
+<div id="thankyou-overlay">
+  <div class="ty-icon">🌿</div>
+  <div class="ty-title">Thank <em>You</em></div>
+  <p class="ty-sub">Site visit has been recorded successfully.</p>
+  <div class="ty-bar-wrap"><div class="ty-bar" id="ty-bar"></div></div>
+  <p class="ty-hint">Returning to form in 10 seconds…</p>
+  <button onclick="closeThankyou()" style="
+    margin-top:2rem;
+    background:rgba(255,255,255,.12);
+    border:1.5px solid rgba(255,255,255,.3);
+    color:#fff;
+    font-family:'Jost',sans-serif;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.08em;
+    padding:10px 28px;
+    border-radius:100px;
+    cursor:pointer;
+    transition:background .2s;
+  " onmouseover="this.style.background='rgba(255,255,255,.22)'" onmouseout="this.style.background='rgba(255,255,255,.12)'">
+    ← Record New Visit
+  </button>
+</div>
+
+<script>
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbyNFrOik_06E5O3lZbg12Bks8V_rHsJ-NxfNEY5db8gl7atRnY5EIRXpwzs6cxOOyM4/exec";
+  const pad = n => String(n).padStart(2,'0');
+
+  function buildHours(id) {
+    const s = document.getElementById(id);
+    for (let h=1;h<=12;h++){const o=document.createElement('option');o.value=o.textContent=pad(h);s.appendChild(o);}
+  }
+  function buildMins(id) {
+    const s = document.getElementById(id);
+    for (let m=0;m<60;m++){const o=document.createElement('option');o.value=o.textContent=pad(m);s.appendChild(o);}
+  }
+  buildHours('ti_h'); buildMins('ti_m');
+  buildHours('to_h'); buildMins('to_m');
+
+  function setTimePicker(prefix, d) {
+    let h=d.getHours(), m=d.getMinutes();
+    const ap=h>=12?'PM':'AM';
+    h=h%12||12;
+    document.getElementById(prefix+'_h').value=pad(h);
+    document.getElementById(prefix+'_m').value=pad(m);
+    document.getElementById(prefix+'_ap').value=ap;
+    updateTime(prefix==='ti'?'in':'out');
+  }
+  function updateTime(which) {
+    const p=which==='in'?'ti':'to';
+    const val=document.getElementById(p+'_h').value+':'+document.getElementById(p+'_m').value+' '+document.getElementById(p+'_ap').value;
+    document.getElementById(which==='in'?'time_in_val':'time_out_val').value=val;
+  }
+  function readTimePicker(p) {
+    return document.getElementById(p+'_h').value+':'+document.getElementById(p+'_m').value+' '+document.getElementById(p+'_ap').value;
+  }
+
+  const now=new Date();
+  document.getElementById('date_field').value=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  setTimePicker('ti',now); setTimePicker('to',now);
+
+  function toggleOther(key) {
+    const val=document.querySelector('[name="'+key+'"]:checked')?.value;
+    document.getElementById(key+'_other_wrap').classList.toggle('visible',val==='Other');
+  }
+  function toggleMahaRERA() {
+    const val=document.querySelector('[name="source"]:checked')?.value;
+    const wrap=document.getElementById('maharera_wrap');
+    const isBroker=val==='Broker';
+    wrap.classList.toggle('visible',isBroker);
+    if(!isBroker) document.querySelector('[name="maharera_no"]').value='';
+  }
+  function getVal(name) {
+    const els=document.querySelectorAll('[name="'+name+'"]');
+    if(!els.length) return '';
+    if(els[0].type==='radio'){return document.querySelector('[name="'+name+'"]:checked')?.value||'';}
+    return els[0].value.trim();
+  }
+  function showToast(msg,type) {
+    const t=document.getElementById('toast');
+    t.textContent=msg; t.className='toast '+type; t.style.display='block';
+    if(type==='success') setTimeout(()=>t.style.display='none',7000);
+  }
+
+  function closeThankyou(){
+    clearTimeout(window._tyTimer);
+    document.getElementById('thankyou-overlay').classList.remove('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('cvf').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const source=getVal('source')==='Other'?(getVal('source_other')||'Other'):getVal('source');
+    const requirement=getVal('requirement')==='Other'?(getVal('requirement_other')||'Other'):getVal('requirement');
+
+    const primaryCode=document.getElementById('primary_code').value;
+    const altCode=document.getElementById('alt_code').value;
+    const primaryNum=document.getElementById('primary_num').value.trim();
+    const altNum=document.getElementById('alt_num').value.trim();
+
+    const timeIn=readTimePicker('ti');
+    const timeOut=readTimePicker('to');
+
+    if(!getVal('date')||!getVal('assigned_executive')||!getVal('client_name')){
+      showToast('Please fill all required fields.','error'); return;
+    }
+    if(!primaryNum){showToast('Please enter the primary contact number.','error'); return;}
+    if(!source){showToast('Please select a source.','error'); return;}
+    if(!requirement){showToast('Please select a requirement.','error'); return;}
+
+    const payload={
+      date: getVal('date'),
+      time_in: timeIn,
+      time_out: timeOut,
+      assigned_executive: getVal('assigned_executive'),
+      client_name: getVal('client_name'),
+      client_contact: primaryCode+' '+primaryNum,
+      client_alt_contact: altNum ? altCode+' '+altNum : '',
+      maharera_no: getVal('maharera_no'),
+      source: source,
+      requirement: requirement,
+      budget: getVal('budget'),
+      visit_status: getVal('visit_status'),
+      lead_status: getVal('lead_status'),
+      feedback: getVal('feedback'),
+      submitted_at: new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}),
+    };
+
+    const btn=document.getElementById('submit_btn');
+    btn.disabled=true; btn.textContent='Recording…';
+
+    try {
+      await fetch(SHEET_URL,{
+        method:'POST',
+        mode:'no-cors',
+        headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify(payload),
+      });
+      // Reset form
+      document.getElementById('cvf').reset();
+      document.querySelectorAll('.other-wrap').forEach(el=>el.classList.remove('visible'));
+      const n=new Date();
+      document.getElementById('date_field').value=n.getFullYear()+'-'+pad(n.getMonth()+1)+'-'+pad(n.getDate());
+      setTimePicker('ti',n); setTimePicker('to',n);
+      btn.disabled=false; btn.textContent='Record Site Visit';
+      // Show thank-you overlay with progress bar
+      const overlay=document.getElementById('thankyou-overlay');
+      const bar=document.getElementById('ty-bar');
+      overlay.classList.add('show');
+      bar.style.transition='none'; bar.style.width='0%';
+      setTimeout(()=>{ bar.style.transition='width 10s linear'; bar.style.width='100%'; }, 50);
+      window._tyTimer = setTimeout(()=>{ closeThankyou(); }, 10500);
+    } catch(err) {
+      showToast('Error submitting. Check your internet and try again.','error');
+      btn.disabled=false; btn.textContent='Record Site Visit';
+    }
+  });
+</script>
+</body>
+</html>
